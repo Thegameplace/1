@@ -127,19 +127,20 @@ const PT=[{n:'חתול',en:'Cat',s:{mag:2},d:'+2 קסם',de:'+2 Magic'},{n:'פי
 {n:'קפיברה',en:'Capybara',s:{def:5,pow:3,mag:1,spd:-2},d:'+5 הגנה · +3 כוח · +1 קסם · -2 מהירות',de:'+5 Defense · +3 Power · +1 Magic · -2 Speed',x:1},
 {n:'כלב',en:'Dog',s:{spd:5},d:'+5 מהירות',de:'+5 Speed',x:1},
 {n:'מטבעון',en:'Coin Buddy',s:{},d:'מטבע אחד בכל 20 שניות כשהוא מצויד',de:'One coin every 20 seconds while equipped',x:1}];
+let roseOwned=true;
 let lang='he',bright=100,paused=false,cus=null,cusImg=null,cusReady=false,canDraw=false,isOwner=false,DB=null,UID=null,adminRows=[],grantMap={},adminSub=false,prof=null,story=null,sto=0,shopSel=0,shopCode='',adminOn=false,ach={gp:0,ev:0},alloc={pow:0,mag:0,def:0,spd:0},sp=0,statRow=0,statMsg='',arrows=[],ovl=null,prevOvl=null,capturing=null,musicVol=.6,sfxVol=1,hints=1,mx=null,uiKey='',VOL=1,st='howto',sel=0,lv=0,mi=4,tab=0,ti=0,unlocked=1,money=0,xp=0,potions=4,shopMsg='',swMsg='',banner=null,secret=null,bossKilled=false,bossIntroT=0,bossIntroSide=0,swordHitCount=0,bladeC='#e8ecff',
-swOwn=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],petOwn=[0,0,0,0,0,0,0,0],swEq=0,petEq=-1,pet=null,purpleOwned=false,uiYUnlocked=false,hiddenHeroes={},petCoinTimer=0,digs=[],slots=[],cur=-1,shots=[],eshots=[],mirrors=[],endShown=false,endT=0,parts=[],DT=0,evo=0,MH=100,evoMsg='',
+swOwn=[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],petOwn=[0,0,0,0,0,0,0,0],swEq=0,petEq=-1,pet=null,purpleOwned=false,yellowOwned=false,uiYUnlocked=false,hiddenHeroes={},petCoinTimer=0,digs=[],slots=[],cur=-1,shots=[],eshots=[],mirrors=[],endShown=false,endT=0,parts=[],DT=0,evo=0,MH=100,evoMsg='',
 lvK=0,lvM=0,lvX=0,p,en=[],fx=[],drops=[],wave=0,toSpawn=0,spT=0,boss=false,go=false,goT=0,off=0,last=0,T=0,atkId=0,musicOn=true,step=0,wt=0;
 const keys={};
-const fresh=()=>({u:1,ui:1,ib:0,sn:{},im:0,sto:0,m:0,x:0,pt:4,so:[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],po:[0,0,0,0,0,0,0,0],se:0,pe:-1,ev:0,al:{pow:0,mag:0,def:0,spd:0},sp:0,purple:0,uiy:0,hh:{}});
+const fresh=()=>({u:1,ui:1,ib:0,sn:{},im:0,sto:0,m:0,x:0,pt:4,so:[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],po:[0,0,0,0,0,0,0,0],se:0,pe:-1,ev:0,al:{pow:0,mag:0,def:0,spd:0},sp:0,purple:0,rose:1,yellow:0,uiy:0,hh:{}});
 try{const d=JSON.parse(localStorage.getItem('csSave2')||'null');if(d){slots=d.s||[];lang=d.l||'he';bright=d.b||100}else{const o=JSON.parse(localStorage.getItem('csSave')||'null');if(o){slots[1]={u:o.u||1,m:o.m||0,x:o.x||0,pt:o.pt===undefined?4:o.pt,so:o.so||fresh().so,po:o.po||fresh().po,se:o.se||0,pe:o.pe===undefined?-1:o.pe};lang=o.l||'he';bright=o.b||100}}}catch(e){}
-function loadSlot(i){const d=Object.assign(fresh(),slots[i]||{});uN=d.u;uI=d.ui||1;ib=d.ib||0;seenS=Object.assign({},d.sn);ins=!!d.im;LV=ins?LVI:LVN;unlocked=ins?uI:uN;sto=d.sto||0;money=d.m;xp=d.x;potions=d.pt;swOwn=d.so.slice();petOwn=d.po.slice();while(petOwn.length<8)petOwn.push(0);while(swOwn.length<15)swOwn.push(0);purpleOwned=!!d.purple;uiYUnlocked=!!d.uiy;hiddenHeroes=Object.assign({},d.hh||{});swEq=d.se;petEq=d.pe;evo=d.ev||0;pet=null;alloc=Object.assign({pow:0,mag:0,def:0,spd:0},d.al);sp=d.sp||0;if(slots[i]&&slots[i].al===undefined)sp=Math.min(60,2*Math.max(0,unlocked-1))}
-function save(){try{if(cur>=0)slots[cur]={u:ins?uN:unlocked,ui:ins?unlocked:uI,ib:ib,sn:seenS,im:ins?1:0,sto:sto,m:money,x:xp,pt:potions,so:swOwn,po:petOwn,se:swEq,pe:petEq,ev:evo,al:alloc,sp:sp,purple:purpleOwned?1:0,uiy:uiYUnlocked?1:0,hh:hiddenHeroes};localStorage.setItem('csSave2',JSON.stringify({s:slots,l:lang,b:bright}))}catch(e){}}
+function loadSlot(i){const d=Object.assign(fresh(),slots[i]||{});uN=d.u;uI=d.ui||1;ib=d.ib||0;seenS=Object.assign({},d.sn);ins=!!d.im;LV=ins?LVI:LVN;unlocked=ins?uI:uN;sto=d.sto||0;money=d.m;xp=d.x;potions=d.pt;swOwn=d.so.slice();petOwn=d.po.slice();while(petOwn.length<8)petOwn.push(0);while(swOwn.length<15)swOwn.push(0);purpleOwned=!!d.purple;yellowOwned=!!d.yellow;roseOwned=true;uiYUnlocked=!!d.uiy;hiddenHeroes=Object.assign({},d.hh||{});swEq=d.se;petEq=d.pe;evo=d.ev||0;pet=null;alloc=Object.assign({pow:0,mag:0,def:0,spd:0},d.al);sp=d.sp||0;if(slots[i]&&slots[i].al===undefined)sp=Math.min(60,2*Math.max(0,unlocked-1))}
+function save(){try{if(cur>=0)slots[cur]={u:ins?uN:unlocked,ui:ins?unlocked:uI,ib:ib,sn:seenS,im:ins?1:0,sto:sto,m:money,x:xp,pt:potions,so:swOwn,po:petOwn,se:swEq,pe:petEq,ev:evo,al:alloc,sp:sp,purple:purpleOwned?1:0,yellow:yellowOwned?1:0,rose:roseOwned?1:0,uiy:uiYUnlocked?1:0,hh:hiddenHeroes};localStorage.setItem('csSave2',JSON.stringify({s:slots,l:lang,b:bright}));if(prof&&prof.e)localStorage.setItem('csAccount:'+prof.e.toLowerCase(),JSON.stringify({s:slots,l:lang,b:bright}))}catch(e){}}
 const t=(h,e)=>lang==='en'?e:h;
 const kn=i=>lang==='en'?K[i].en:K[i].n,swn=i=>lang==='en'?SW[i].en:SW[i].n,ptn=i=>lang==='en'?PT[i].en:PT[i].n,lvn=i=>lang==='en'?LV[i].en:LV[i].n;
 function lvl(){return Math.floor(xp/400)}
 function bonus(){return 0}
-function stat(k){return alloc[k]+(evo?8:0)+(SW[swEq].s[k]||0)+(petEq>=0?(PT[petEq].s[k]||0):0)}
+function stat(k){return alloc[k]+(evo*8)+(SW[swEq].s[k]||0)+(petEq>=0?(PT[petEq].s[k]||0):0)}
 const sg=n=>(n>=0?'+':'')+n;
 function swDesc(s){const nm=[['pow','כוח','Power'],['def','הגנה','Defense'],['spd','מהירות','Speed'],['mag','קסם','Magic']].filter(a=>s[a[0]]).map(a=>t(a[1],a[2])+' '+sg(s[a[0]]));return nm.length?nm.join(' · '):t('+0 · לא עושה כלום','+0 · does nothing')}
 /* ---- sound (all made in the browser, nothing copied) ---- */
@@ -161,81 +162,16 @@ try{prof=JSON.parse(localStorage.getItem('csUser')||'null')}catch(e){}
 loadCfg();try{adminOn=localStorage.getItem('csAdm')==='1'}catch(e){}
 /* ================= STORY MODULE (cutscenes ~20s, skippable) ================= */
 const STORIES={
-outro:{bg:'day',lord:0,lines:[['king','ניצחנו! המעבדה של האיש הרשע חרבה!','We won! The lab of the Evil Man is destroyed!'],[0,'זה היה חם!','That was hot!'],[1,'ואני עדיין קפוא...','And I am still frozen...'],[3,'כל כך הרבה חשמל, אני עדיין קופץ.','So much electricity, I am still twitching.'],[4,'השמש זורחת שוב על הממלכה.','The sun shines again over the kingdom.'],[5,'רגע... האיש הרשע נעלם בלי להשאיר עקבות.','Wait... the Evil Man vanished without a trace.'],['king','הוא יחזור. שער אדום נפתח מעבר למפה...','He will return. A red gate has opened beyond the map...'],[2,'מוכנים לטירוף?','Ready for insanity?'],['king','מצב INSANE נפתח! שלבים אחרים, סיפור אחר.','INSANE MODE unlocked! New stages, a new story.']]},
-iIntro:{bg:'void',lord:1,lines:[['lord','חשבתם שניצחתם? המעבדה האמיתית שלי נמצאת בממלכת הסיוטים!','You thought you won? My real lab is in the Nightmare Realm!'],['king','חבר׳ה... הגיע הזמן לספר לכם. אני לא סתם מלך.','Friends... it is time to tell you. I am not just a king.'],['king','אני האביר הראשון של הצוות הזה. תמיד היינו צוות!','I was the first knight of this team. We were always a team!'],[0,'המלך... הוא חלק מהצוות?!','The king... is part of the team?!'],[1,'אז בגלל זה הוא נשאר איתנו כל הדרך.','So that is why he stayed with us all the way.'],[2,'הידד! סבא איתנו!','Hooray! Grandpa is with us!'],['lord','נראה אתכם מול שני השומרים שלי. בלי גלים, בלי רחמים!','Let us see you face my two guardians. No waves, no mercy!'],['king','שניים ביחד, חזקים מאוד. שמרו על הגב אחד לשני!','Two at once, very strong. Watch each other back!'],[3,'יאללה, לקרב!','Let us fight!']]},
-iOutro:{bg:'voidend',lord:1,lines:[['lord','לא... זה בלתי אפשרי... הצוות... חזק מדי...','No... impossible... the team... is too strong...'],[0,'זה היה הקרב הכי חם שהיה לי.','That was the hottest fight I ever had.'],['king','הממלכה האפלה קורסת! בואו הביתה, צוות!','The dark realm is collapsing! Let us go home, team!'],[3,'ברחנו משם ברגע האחרון.','We escaped at the last second.'],[2,'אני כולי נזלת וסיוטים.','I am covered in snot and nightmares.'],['king','אתם גיבורים אמיתיים. הממלכה בטוחה... לבינתיים.','You are true heroes. The kingdom is safe... for now.'],[4,'מה זה האור הכחול הזה מעבר לים?','What is that blue light beyond the sea?'],['king','זה כבר סיפור אחר. להמשך...','That is another story. To be continued...']]}};
-const LAB_BR=[3.2,4.4,7,8.4,11,13.2,16.4],EYE=[1187,258];
-const eased=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-function oldBody(b,sw,fl){const f=c=>fl?'#fff':c;ctx.lineWidth=3;ctx.strokeStyle='#150a24';ctx.lineJoin='round';ctx.lineCap='round';
- ctx.fillStyle=f('#3a3144');ctx.fillRect(-9,-14+sw*.3,7,14-sw*.3);ctx.strokeRect(-9,-14+sw*.3,7,14-sw*.3);ctx.fillRect(3,-14-sw*.3,7,14+sw*.3);ctx.strokeRect(3,-14-sw*.3,7,14+sw*.3);
- ctx.fillStyle=f('#7a3fb0');ctx.beginPath();ctx.roundRect(-14,-50+b,28,40,7);ctx.fill();ctx.stroke();ctx.fillStyle=f('#ffd23f');ctx.fillRect(-14,-30+b,28,5);
- ctx.fillStyle=f('#e0b48a');ctx.beginPath();ctx.roundRect(11,-46+b,7,18,3);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,-62+b,12,0,7);ctx.fill();ctx.stroke();
- ctx.fillStyle=f('#fff');ctx.beginPath();ctx.ellipse(-11,-62+b,4,8,0,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-10,-58+b);ctx.quadraticCurveTo(0,-30+b,12,-58+b);ctx.quadraticCurveTo(3,-52+b,-10,-58+b);ctx.fill();ctx.stroke();
- ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(4,-64+b,3.5,0,7);ctx.arc(12,-64+b,3.5,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#222';ctx.beginPath();ctx.arc(5,-64+b,1.4,0,7);ctx.arc(13,-64+b,1.4,0,7);ctx.fill();
- ctx.fillStyle=f('#ffd23f');ctx.beginPath();ctx.moveTo(-9,-72+b);ctx.lineTo(-9,-83+b);ctx.lineTo(-4,-77+b);ctx.lineTo(0,-85+b);ctx.lineTo(4,-77+b);ctx.lineTo(9,-83+b);ctx.lineTo(9,-72+b);ctx.closePath();ctx.fill();ctx.stroke()}
-function evilBody(b,sw,fl,laugh,flask){const f=c=>fl?'#fff':c;ctx.lineWidth=3;ctx.strokeStyle='#150a24';ctx.lineJoin='round';ctx.lineCap='round';
- ctx.fillStyle=f('#2a1a3a');ctx.fillRect(-9,-14,7,14);ctx.strokeRect(-9,-14,7,14);ctx.fillRect(3,-14,7,14);ctx.strokeRect(3,-14,7,14);
- ctx.fillStyle=f('#3a2250');ctx.beginPath();ctx.roundRect(-13,-48+b,26,36,5);ctx.fill();ctx.stroke();
- ctx.fillStyle=f('#e8edf2');ctx.beginPath();ctx.moveTo(-15,-50+b);ctx.lineTo(15,-50+b);ctx.lineTo(19,-6);ctx.lineTo(8,-6);ctx.lineTo(4,-40+b);ctx.lineTo(-4,-40+b);ctx.lineTo(-8,-6);ctx.lineTo(-19,-6);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=f('#9fb0bd');ctx.fillRect(-16,-30+b,8,8);
- ctx.fillStyle=f('#e8edf2');ctx.beginPath();ctx.roundRect(-21,-46+b,7,22,3);ctx.fill();ctx.stroke();ctx.fillStyle=f('#2a2a3a');ctx.beginPath();ctx.arc(-17.5,-23+b,4,0,7);ctx.fill();ctx.stroke();
- ctx.fillStyle=f('#e8edf2');ctx.beginPath();ctx.roundRect(11,-46+b,9,20,3);ctx.fill();ctx.stroke();
- if(flask){ctx.fillStyle=f('#2a2a3a');ctx.beginPath();ctx.arc(19,-27+b,4.5,0,7);ctx.fill();ctx.stroke();const gl=.6+.4*Math.sin(T*6);ctx.fillStyle='rgba(120,255,120,'+(.25*gl)+')';ctx.beginPath();ctx.arc(22,-40+b,14,0,7);ctx.fill();ctx.fillStyle=f('#6bff6b');ctx.beginPath();ctx.arc(22,-38+b,7,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=f('#cfe8ff');ctx.fillRect(19,-52+b,6,8);ctx.strokeRect(19,-52+b,6,8)}
- const hy=-64+b+laugh*Math.sin(T*40)*1.5;ctx.fillStyle=f('#c9d8b6');ctx.beginPath();ctx.arc(0,hy,12,0,7);ctx.fill();ctx.stroke();
- ctx.fillStyle=f('#151020');ctx.beginPath();ctx.moveTo(-12,hy-4);ctx.lineTo(-16,hy-18);ctx.lineTo(-7,hy-10);ctx.lineTo(-5,hy-24);ctx.lineTo(1,hy-12);ctx.lineTo(7,hy-24);ctx.lineTo(9,hy-10);ctx.lineTo(17,hy-18);ctx.lineTo(12,hy-4);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle=f('#3a3a4a');ctx.fillRect(-12,hy-6,24,5);ctx.strokeRect(-12,hy-6,24,5);const g2=.7+.3*Math.sin(T*8);
- [[4,hy-4],[13,hy-4]].forEach(a=>{ctx.fillStyle=f('#ff2a4a');ctx.beginPath();ctx.arc(a[0],a[1],4.5,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(255,150,170,'+g2+')';ctx.beginPath();ctx.arc(a[0],a[1],2,0,7);ctx.fill()});
- const mo=3+laugh*7;ctx.fillStyle=f('#220a1a');ctx.beginPath();ctx.moveTo(-1,hy+5);ctx.quadraticCurveTo(7,hy+5+mo+4,15,hy+4);ctx.quadraticCurveTo(7,hy+4+mo*.5,-1,hy+5);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(2,hy+5,2,3);ctx.fillRect(6,hy+5,2,3);ctx.fillRect(10,hy+5,2,3)}
-function drawEvilMan(x,y,sc,dir,alpha,bounce,laugh){ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y-bounce);ctx.scale(dir*sc,sc);ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(0,0,24,7,0,0,7);ctx.fill();evilBody(Math.sin(T*2)*.8+laugh*Math.sin(T*40)*2,0,0,laugh,true);ctx.restore()}
-function armW(atk,bw,b,fl){ctx.lineWidth=3;ctx.strokeStyle='#150a24';ctx.lineCap='round';
- if(bw){ctx.save();ctx.translate(20,-36+b);ctx.strokeStyle='#8a5a2e';ctx.lineWidth=5;ctx.beginPath();ctx.arc(-6,0,24,-1.25,1.25);ctx.stroke();ctx.strokeStyle='#e8e0c8';ctx.lineWidth=2;const pl=bw===2?0:-9;ctx.beginPath();ctx.moveTo(-6+Math.cos(-1.25)*24,Math.sin(-1.25)*24);ctx.lineTo(pl-3,0);ctx.lineTo(-6+Math.cos(1.25)*24,Math.sin(1.25)*24);ctx.stroke();ctx.restore()}
- else{ctx.save();ctx.translate(16,-32+b);ctx.rotate(atk>0?-.8+(.25-atk)*9.2:.15);ctx.fillStyle=fl?'#fff':bladeC;ctx.beginPath();ctx.roundRect(-3,-54,7,52,2);ctx.fill();ctx.stroke();ctx.fillStyle='#c8963e';ctx.beginPath();ctx.roundRect(-9,-4,19,6,2);ctx.fill();ctx.stroke();ctx.restore();if(atk>0){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=6;ctx.beginPath();ctx.arc(10,-40,60,-1.2,.7);ctx.stroke()}}}
-function drawSp(kind,x,y,z,dir,col,s,atk,fl,an,evo_,cr,bw){if(evo_)s*=1.1;cr=cr||0;
- const gs=ctx.createRadialGradient(x,y,2,x,y,28*s);gs.addColorStop(0,'rgba(0,0,0,.45)');gs.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gs;ctx.beginPath();ctx.ellipse(x,y,28*s,9*s,0,0,7);ctx.fill();
- ctx.save();ctx.translate(x,y-z);ctx.scale(dir*s*(1+.08*cr),s*(1-.26*cr));const b=Math.sin(an*9)*1.6+(an?0:Math.sin(T*2.2)*.9)+cr*2,sw=Math.sin(an*9)*3*(1-cr);
- if(evo_)evoBack(kind==='gp'?'sun':'void',col,b,an);if(kind==='gp')oldBody(b,sw,fl);else evilBody(b,sw,fl,0,false);armW(atk,bw,b,fl);ctx.restore()}
-function speech(txt,hx,hy,nm,tt){ctx.font='700 16px Rubik,sans-serif';const bw=320,lines=wrapT(txt,bw-28),bh=lines.length*22+40,bx=Math.max(14,Math.min(W-bw-14,hx-bw/2)),by=40;
- ctx.fillStyle='rgba(255,255,255,.97)';ctx.strokeStyle='#1b1030';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(bx,by,bw,bh,14);ctx.fill();ctx.stroke();
- const ty=Math.min(hy,by+bh+40);ctx.beginPath();ctx.moveTo(hx-12,by+bh-1);ctx.lineTo(hx,ty);ctx.lineTo(hx+12,by+bh-1);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(hx-12,by+bh);ctx.lineTo(hx,ty);ctx.lineTo(hx+12,by+bh);ctx.stroke();
- ctx.textAlign=lang==='en'?'left':'right';const tx=lang==='en'?bx+14:bx+bw-14;ctx.fillStyle='#3a2a6a';ctx.font='800 13px Rubik,sans-serif';ctx.fillText(nm,tx,by+21);ctx.font='700 16px Rubik,sans-serif';ctx.fillStyle='#1b1030';let n=Math.floor(tt*38);
- lines.forEach((L,j)=>{const take=Math.max(0,Math.min(L.length,n));ctx.fillText(L.slice(0,take),tx,by+46+j*22);n-=L.length+1});ctx.textAlign='center'}
-function sleepMan(prog,eo,lt){ctx.save();ctx.translate(300,258);ctx.rotate(prog*1.15);ctx.lineWidth=3;ctx.strokeStyle='#150a24';ctx.lineJoin='round';ctx.lineCap='round';
- ctx.fillStyle='#7a3fb0';ctx.beginPath();ctx.roundRect(-96,-16,96,30,12);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-84,8,22,14,0,0,7);ctx.fill();ctx.stroke();
- ctx.fillStyle='#e0b48a';ctx.beginPath();ctx.arc(-112,-4,20,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-122,-16,10,8,0,0,7);ctx.fill();ctx.stroke();
- ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.moveTo(-126,-22);ctx.lineTo(-126,-34);ctx.lineTo(-119,-28);ctx.lineTo(-112,-36);ctx.lineTo(-105,-28);ctx.lineTo(-98,-34);ctx.lineTo(-98,-22);ctx.closePath();ctx.fill();ctx.stroke();
- [-117,-104].forEach(ex=>{if(eo<.15){ctx.beginPath();ctx.moveTo(ex-5,-7);ctx.quadraticCurveTo(ex,-3,ex+5,-7);ctx.stroke()}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(ex,-7,5,5*eo,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#222';ctx.beginPath();ctx.arc(ex+1,-7,2*eo,0,7);ctx.fill()}});
- ctx.restore();if(prog<.05){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='800 22px Rubik,sans-serif';for(let i=0;i<3;i++){const a=(lt*.6+i*.33)%1;ctx.globalAlpha=1-a;ctx.fillText('Z',210+i*14,235-a*50);}ctx.globalAlpha=1}}
-function labWorld(lt,laugh,prog,eo){
- let g=ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,'#1d4852');g.addColorStop(1,'#0e262e');ctx.fillStyle=g;ctx.fillRect(0,0,1600,300);
- ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=2;for(let x=0;x<1600;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,300);ctx.stroke()}
- g=ctx.createLinearGradient(0,300,0,400);g.addColorStop(0,'#2a4a52');g.addColorStop(1,'#16292f');ctx.fillStyle=g;ctx.fillRect(0,300,1600,100);ctx.strokeStyle='rgba(255,255,255,.07)';for(let x=0;x<1600;x+=100){ctx.beginPath();ctx.moveTo(x,300);ctx.lineTo(x-40,400);ctx.stroke()}
- ctx.strokeStyle='#3a6a74';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(0,28);ctx.lineTo(1600,28);ctx.stroke();ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,46);ctx.lineTo(1600,46);ctx.stroke();
- [400,1200].forEach((lx,i)=>{const fl=.55+.35*Math.sin(lt*11+i*3),lg=ctx.createRadialGradient(lx,60,4,lx,160,190);lg.addColorStop(0,'rgba(200,255,240,'+Math.max(.08,fl*.35)+')');lg.addColorStop(1,'rgba(200,255,240,0)');ctx.fillStyle=lg;ctx.fillRect(lx-200,50,400,300);ctx.fillStyle='#d8fff4';ctx.fillRect(lx-30,48,60,8)});
- for(let s2=0;s2<2;s2++){ctx.fillStyle='#5a4a3a';ctx.fillRect(560,150+s2*60,200,8);for(let k=0;k<5;k++){const bx=576+k*38,cols=['#6bff6b','#ff6bd6','#6bd6ff','#ffd66b'];ctx.fillStyle=cols[(k+s2)%4];ctx.beginPath();ctx.roundRect(bx,150+s2*60-30,16,30,5);ctx.fill();ctx.strokeStyle='#150a24';ctx.lineWidth=2;ctx.stroke()}}
- ctx.fillStyle='#0b1418';ctx.beginPath();ctx.roundRect(40,70,150,86,8);ctx.fill();ctx.strokeStyle='#4dffd0';ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle='#4dffa8';ctx.lineWidth=2;ctx.beginPath();for(let x=0;x<130;x+=3){const u=(((x-lt*70)%65)+65)%65,yy=u<8?-22:u<14?18:0;ctx.lineTo(50+x,113+yy)}ctx.stroke();
- ctx.fillStyle='#5a3a24';ctx.fillRect(150,262,330,16);ctx.fillRect(150,262,14,58);ctx.fillRect(466,262,14,58);ctx.fillRect(150,226,12,52);
- ctx.fillStyle='#e8f4f0';ctx.strokeStyle='#150a24';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(160,244,310,22,8);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(168,230,76,18,9);ctx.fill();ctx.stroke();
- sleepMan(prog,eo,lt);
- ctx.fillStyle='#2f7f8f';ctx.beginPath();ctx.roundRect(276,244+prog*-4,200,30,10);ctx.fill();ctx.stroke();
- ctx.strokeStyle='#8a8a9a';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(512,300);ctx.lineTo(530,196);ctx.stroke();ctx.fillStyle='#222';ctx.beginPath();ctx.arc(532,186,11,0,7);ctx.fill();ctx.stroke();ctx.strokeStyle='#666';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(522,186);ctx.lineTo(542,186);ctx.moveTo(532,176);ctx.lineTo(532,196);ctx.stroke();
- [880,980,1080,1320,1420,1520].forEach((cx,i)=>{bladeC='#e8ecff';knight(cx,330,Math.sin(lt*1.5+i)*3,1,K[i].c,K[i].t,.72,0,0,0,0);ctx.fillStyle='rgba(120,255,230,.16)';ctx.strokeStyle='rgba(180,255,245,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(cx-30,150,60,190,18);ctx.fill();ctx.stroke();ctx.fillStyle='#34474d';ctx.fillRect(cx-36,336,72,16);ctx.fillRect(cx-34,142,68,14);
-  ctx.fillStyle='rgba(220,255,250,.6)';for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(cx-14+k*14,330-((lt*40+i*37+k*53)%170),3,0,7);ctx.fill()}});
- drawEvilMan(1200,360,1.5,-1,1,0,laugh);
- if(laugh>0){ctx.strokeStyle='rgba(190,255,255,.9)';ctx.lineWidth=3;for(let a=0;a<2;a++){ctx.beginPath();ctx.moveTo(1100,60);for(let k=1;k<=8;k++)ctx.lineTo(1100+k*25+(Math.random()-.5)*16,60+(Math.random()-.5)*30);ctx.stroke()}}}
-function drawLab(dt){if(!ovl)story.t+=dt;const lt=story.t;if(lt>=16.4){endStory();return}
- const f=story.f||(story.f={}),cam=800*eased((lt-7)/1.4);if(lt>=7&&!f.w){f.w=1;S.whoosh()}if(lt>=11&&!f.l){f.l=1;S.laugh()}
- const laugh=lt>=11&&lt<13.2?Math.min(1,(lt-11)*3):0,prog=eased((lt-3.2)/1.2),eo=lt<4.1?0:eased((lt-4.1)/.35);
- ctx.save();ctx.translate(-cam,0);labWorld(lt,laugh,prog,eo);ctx.restore();ctx.textAlign='center';
- if(lt>7&&lt<8.4){const sp=Math.sin((lt-7)/1.4*Math.PI);for(let i=0;i<14;i++){ctx.strokeStyle='rgba(255,255,255,'+(.25*sp)+')';ctx.lineWidth=2;const yy=(i*61+lt*300)%H,xx=(i*131)%W;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx+120*sp,yy);ctx.stroke()}}
- if(lt>=4.4&&lt<7)speech(t('איפה אני?','Where am I?'),258,128,t('המלך אלדריק','King Aldric'),lt-4.4);
- if(lt>=8.4&&lt<11)speech(t('אתה במעבדה...','You are in the lab...'),405,205,'The Evil Man',lt-8.4);
- if(lt>=8.2){const a=Math.min(1,(lt-8.2)*2)*(lt>13.2?Math.max(0,1-(lt-13.2)/1.2):1);ctx.save();ctx.globalAlpha=a;ctx.translate(690,262);ctx.rotate(-Math.PI/5.2);ctx.font='800 44px Rubik,sans-serif';ctx.lineWidth=6;ctx.strokeStyle='#150a24';ctx.strokeText('The Evil Man',0,0);ctx.fillStyle='#ff3a5a';ctx.fillText('The Evil Man',0,0);ctx.restore()}
- if(laugh>0){ctx.save();ctx.translate(400+Math.sin(lt*50)*4,120);ctx.rotate(Math.sin(lt*30)*.04);ctx.font='800 54px Rubik,sans-serif';ctx.lineWidth=7;ctx.strokeStyle='#150a24';const lg=t('חה חה חה חה!','HA HA HA HA!');ctx.strokeText(lg,0,0);ctx.fillStyle='#ff4060';ctx.fillText(lg,0,0);ctx.restore()}
- if(lt>=12&&lt<13.4){const q=(lt-12)/1.4,sc=1+Math.sin(Math.min(1,q*3)*Math.PI)*.15;ctx.save();ctx.globalAlpha=1-Math.max(0,(q-.7)/.3);ctx.translate(W/2,215);ctx.scale(sc,sc);ctx.font='800 64px Rubik,sans-serif';ctx.lineWidth=8;ctx.strokeStyle='#150a24';ctx.strokeText('THE EVIL MAN',0,0);ctx.fillStyle='#ffd23f';ctx.fillText('THE EVIL MAN',0,0);ctx.restore()}
- if(lt>=13.2){const q=eased((lt-13.2)/3),r=700*(1-q)+24*q,cx=EYE[0]-cam,cy=EYE[1];ctx.fillStyle='#000';ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(cx,cy,r,0,7,true);ctx.fill('evenodd')}
- ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='500 12px Rubik,sans-serif';ctx.fillText(t('Esc / Enter: דלג על הסיפור','Esc / Enter: skip the story'),W/2,H-8);
- ctx.fillStyle='#ffc83d';ctx.fillRect(0,0,W*Math.min(1,lt/16.4),4)}
+outro:{bg:'day',lord:0,lines:[['king','ניצחנו! הכוח של האיש הרשע נשבר!','We won! The Evil Man has lost his power!'],[0,'זה היה חם!','That was hot!'],[1,'ואני עדיין קפוא...','And I am still frozen...'],[3,'כל כך הרבה חשמל, אני עדיין קופץ.','So much electricity, I am still twitching.'],[4,'השמש זורחת שוב על הממלכה.','The sun shines again over the kingdom.'],[5,'רגע... האיש הרשע נעלם בלי להשאיר עקבות.','Wait... the Evil Man vanished without a trace.'],['king','הוא יחזור. שער אדום נפתח מעבר למפה...','He will return. A red gate has opened beyond the map...'],[2,'מוכנים לטירוף?','Ready for insanity?'],['king','מצב INSANE נפתח! שלבים אחרים, סיפור אחר.','INSANE MODE unlocked! New stages, a new story.']]},
+iIntro:{bg:'void',lord:1,lines:[['lord','חשבתם שניצחתם? האבן האמיתית נמצאת בממלכת הסיוטים!','You thought you won? The real stone is in the Nightmare Realm!'],['king','חבר׳ה... הגיע הזמן לספר לכם. אני לא סתם מלך.','Friends... it is time to tell you. I am not just a king.'],['king','אני האביר הראשון של הצוות הזה. תמיד היינו צוות!','I was the first knight of this team. We were always a team!'],[0,'המלך... הוא חלק מהצוות?!','The king... is part of the team?!'],[1,'אז בגלל זה הוא נשאר איתנו כל הדרך.','So that is why he stayed with us all the way.'],[2,'הידד! סבא איתנו!','Hooray! Grandpa is with us!'],['lord','נראה אתכם מול שני השומרים שלי. בלי גלים, בלי רחמים!','Let us see you face my two guardians. No waves, no mercy!'],['king','שניים ביחד, חזקים מאוד. שמרו על הגב אחד לשני!','Two at once, very strong. Watch each other back!'],[3,'יאללה, לקרב!','Let us fight!']]},
+iOutro:{bg:'voidend',lord:1,lines:[['lord','לא... זה בלתי אפשרי... הצוות... חזק מדי...','No... impossible... the team... is too strong...'],[0,'זה היה הקרב הכי חם שהיה לי.','That was the hottest fight I ever had.'],['king','הממלכה האפלה קורסת! בואו הביתה, צוות!','The dark realm is collapsing! Let us go home, team!'],[3,'ברחנו משם ברגע האחרון.','We escaped at the last second.'],[2,'אני כולי נזלת וסיוטים.','I am covered in snot and nightmares.'],['lord','לא! קחו את האבן ועזבו אותי!','No! Take the stone and leave me!'],['king','קיבלנו את אבן ההתפתחות!','We received the evolution stone!'],['king','ההתפתחות נפתחה!','Evolution is unlocked!'],[4,'מה זה האור הכחול הזה מעבר לים?','What is that blue light beyond the sea?'],['king','זה כבר סיפור אחר. להמשך...','That is another story. To be continued...']]}};
+// The opening is now a stone quest, not the laboratory scene.
+STORIES.stone={bg:'day',lord:0,lines:[['king','אבירי הממלכה, אבן עתיקה נעלמה ממגדל השמש!','Knights of the kingdom, an ancient stone has vanished from the Sun Tower!'],[0,'האבן שמחזיקה את כוח ההתפתחות?','The stone that holds the power of evolution?'],['king','כן. האיש הרשע לקח אותה והסתיר אותה מעבר ליער.','Yes. The Evil Man took it and hid it beyond the forest.'],[3,'אז יוצאים בעקבותיו!','Then let us follow him!'],[4,'נחזיר את האבן לממלכה.','We will bring the stone back to the kingdom.'],['king','הדרך ארוכה. היזהרו מהשומרים שלו!','The road is long. Beware his guardians!']]};
+let spokenLine=null, speechStarted=0;
+function stopNarration(){try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}spokenLine=null}
+function narrateLine(key,ln){if(spokenLine===key)return;stopNarration();spokenLine=key;try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;const u=new SpeechSynthesisUtterance(t(ln[1],ln[2]));u.lang=lang==='en'?'en-US':'he-IL';u.volume=Math.max(0,Math.min(1,sfxVol));u.rate=0.95;u.pitch=ln[0]==='lord'?0.75:ln[0]==='king'?0.85:1.05;window.speechSynthesis.speak(u)}catch(e){}}
 function playStory(id,after){story={id,i:0,t:0,after};st='story';ovl=null;S.choose();uiKey=''}
-function endStory(){if(!story)return;const a=story.after;story=null;$('skip').style.display='none';if(st==='story')st='map';uiKey='';if(a)a()}
+function endStory(){if(!story)return;stopNarration();const a=story.after;story=null;$('skip').style.display='none';if(st==='story')st='map';uiKey='';if(a)a()}
 function wrapT(str,maxw){const out=[];let cur='';for(const w of str.split(' ')){const tr=cur?cur+' '+w:w;if(ctx.measureText(tr).width>maxw&&cur){out.push(cur);cur=w}else cur=tr}if(cur)out.push(cur);return out}
 function npc(kind,x,y,sc,dir,alpha,bounce){if(kind==='lord'){drawEvilMan(x,y,sc,dir,alpha,bounce,0);return}ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y-bounce);ctx.scale(dir*sc,sc);
  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(0,0,24,7,0,0,7);ctx.fill();
@@ -255,22 +191,19 @@ function storyBG(k){const v=k==='void'||k==='voidend';panel(v?'#12030c':k==='day
  if(!v){ctx.fillStyle=k==='day'?'#8a8ab2':'#1b1040';ctx.fillRect(470,170,150,140);ctx.fillRect(455,140,32,170);ctx.fillRect(603,140,32,170);ctx.fillRect(520,120,50,190);ctx.fillStyle='#ffd77a';ctx.fillRect(540,170,10,16);ctx.fillRect(540,210,10,16)}
  else for(let j=0;j<5;j++){ctx.strokeStyle='rgba(255,'+(60+j*30)+',120,'+(.85-j*.13)+')';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(560,190,50+j*16,92+j*10,T*(j%2?.7:-.7),0,5.2);ctx.stroke()}
  ctx.fillStyle=v?'#2a0a1c':k==='day'?'#5fae4a':'#2b2150';ctx.fillRect(0,300,W,100);if(k==='voidend'&&Math.sin(T*9)>.85){ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(0,0,W,H)}}
-function drawStory(dt){if(!story)return;if(story.id==='lab'){drawLab(dt);return}const S0=STORIES[story.id];let ln=S0.lines[story.i],txt=t(ln[1],ln[2]),dur=2+Math.min(.9,txt.length/60);if(!ovl)story.t+=dt;
- if(story.t>=dur){story.i++;story.t=0;if(story.i>=S0.lines.length){endStory();return}ln=S0.lines[story.i];txt=t(ln[1],ln[2]);dur=2+Math.min(.9,txt.length/60);S.move()}
+function drawStory(dt){if(!story)return;const S0=STORIES[story.id];let ln=S0.lines[story.i],txt=t(ln[1],ln[2]),dur=Math.max(4,Math.min(12,2+txt.length/12));if(!ovl){narrateLine(story.id+':'+story.i,ln);story.t+=dt;}
+ if(story.t>=dur){story.i++;story.t=0;if(story.i>=S0.lines.length){endStory();return}ln=S0.lines[story.i];txt=t(ln[1],ln[2]);dur=Math.max(4,Math.min(12,2+txt.length/12));narrateLine(story.id+':'+story.i,ln)}
  storyBG(S0.bg);const sp=ln[0],num=typeof sp==='number',kx=[70,135,200,265,330,395];bladeC='#e8ecff';
- for(let i=0;i<6;i++)knight(kx[i],340,sp===i?Math.abs(Math.sin(T*9))*10:0,1,K[i].c,K[i].t,.8,0,0,0,0);
- npc('king',560,340,1,-1,1,sp==='king'?Math.abs(Math.sin(T*9))*8:0);if(S0.lord||sp==='lord')npc('lord',705,340,1.5,-1,S0.lord?1:.5,sp==='lord'?Math.abs(Math.sin(T*9))*8:0);
- const hx=num?kx[sp]:sp==='king'?560:705,hy=num?228:sp==='king'?214:150,nm=num?kn(sp):sp==='king'?t('המלך אלדריק','King Aldric'):t('האיש הרשע','The Evil Man');
- ctx.font='700 16px Rubik,sans-serif';const bw=360,lines=wrapT(txt,bw-28),bh=lines.length*22+40,bx=Math.max(14,Math.min(W-bw-14,hx-bw/2)),by=44;
- ctx.fillStyle='rgba(255,255,255,.97)';ctx.strokeStyle='#1b1030';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(bx,by,bw,bh,14);ctx.fill();ctx.stroke();
- const ty=Math.min(hy,by+bh+46);ctx.beginPath();ctx.moveTo(hx-12,by+bh-1);ctx.lineTo(hx,ty);ctx.lineTo(hx+12,by+bh-1);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(hx-12,by+bh);ctx.lineTo(hx,ty);ctx.lineTo(hx+12,by+bh);ctx.stroke();
- ctx.fillStyle=num?K[sp].c:sp==='king'?'#ffd23f':'#b05cff';ctx.beginPath();ctx.arc(lang==='en'?bx+22:bx+bw-22,by+16,6,0,7);ctx.fill();ctx.stroke();
- ctx.textAlign=lang==='en'?'left':'right';ctx.fillStyle='#3a2a6a';ctx.font='800 13px Rubik,sans-serif';ctx.fillText(nm,lang==='en'?bx+36:bx+bw-36,by+21);
- ctx.font='700 16px Rubik,sans-serif';ctx.fillStyle='#1b1030';let n=Math.floor(story.t*42);const tx2=lang==='en'?bx+14:bx+bw-14;
- lines.forEach((L,j)=>{const take=Math.max(0,Math.min(L.length,n));ctx.fillText(L.slice(0,take),tx2,by+46+j*22);n-=L.length+1});
+ for(let i=0;i<6;i++)knight(kx[i],340,0,1,K[i].c,K[i].t,.8,0,0,0,0);
+ npc('king',560,340,1,-1,1,0);if(S0.lord||sp==='lord')npc('lord',705,340,1.5,-1,S0.lord?1:.5,0);
+ // Stable scene, with a plain subtitle strip rather than speech bubbles.
+ const nm=num?kn(sp):sp==='king'?t('המלך','King'):t('האיש הרשע','The Evil Man');
+ ctx.fillStyle='rgba(15,10,30,.88)';ctx.fillRect(20,28,W-40,104);
+ ctx.textAlign='center';ctx.fillStyle='#ffd36b';ctx.font='800 16px Rubik,sans-serif';ctx.fillText(nm,W/2,51);
+ ctx.fillStyle='#fff';ctx.font='700 18px Rubik,sans-serif';wrapT(txt,W-80).forEach((line,i)=>ctx.fillText(line,W/2,79+i*23));
  ctx.textAlign='center';ctx.fillStyle='#ffc83d';ctx.fillRect(0,0,W*(story.i+Math.min(1,story.t/dur))/S0.lines.length,4);
  ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='500 12px Rubik,sans-serif';ctx.fillText(t('Esc / Enter: דלג על הסיפור','Esc / Enter: skip the story'),W/2,H-8)}
-function setWorld(on,intro){if(ins===on)return;if(ins)uI=unlocked;else uN=unlocked;ins=on;LV=ins?LVI:LVN;unlocked=ins?uI:uN;lv=Math.max(0,Math.min(unlocked-1,LV.length-1));uiKey='';setWho();save();if(ins&&intro&&!seenS.iIntro){seenS.iIntro=1;save();playStory('iIntro',()=>{lv=0;startLevel()})}}
+function setWorld(on,intro){if(ins===on)return;if(ins)uI=unlocked;else uN=unlocked;ins=on;LV=ins?LVI:LVN;unlocked=ins?uI:uN;lv=Math.max(0,Math.min(unlocked-1,LV.length-1));uiKey='';setWho();save();if(ins&&intro&&!seenS.iIntro){seenS.iIntro=1;save();playStory('iIntro',()=>{lv=0;st='map';uiKey=''})}}
 function switchMode(){if(!ib||st!=='map')return;S.choose();setWorld(!ins,true)}
 /* ================= DRAWING STUDIO + ACCESS (owner grants) ================= */
 try{const d=JSON.parse(localStorage.getItem('csDraw')||'null');if(d&&d.url)cus=d}catch(e){}
@@ -311,15 +244,15 @@ function openAdmin(){if(!adminOn||ovl==='reg')return;paused=true;ovl='admin';$('
 function renderAdmin(){const host=$('set');host.innerHTML='';host.appendChild(el_('h1','🛠 '+t('אדמין','Admin')));
  const sec=(title,...kids)=>{const d=document.createElement('div');d.style.cssText='margin:4px 0;text-align:center';d.appendChild(el_('p',title));kids.forEach(k=>d.appendChild(k));host.appendChild(d)};
  const num=(v,mn,mx)=>{const i=document.createElement('input');i.type='number';i.min=mn;i.max=mx;i.value=v;i.style.cssText='width:70px;text-align:center;padding:4px';return i};
- sec('📖 '+t('סיפורים','Stories'),el_('button',t('סיפור 1: המעבדה','Story 1: the lab'),()=>adminStory('lab')),el_('button',t('סיפור 2: INSANE','Story 2: INSANE'),()=>adminStory('iIntro')),el_('button',t('סיום רגיל','Normal ending'),()=>adminStory('outro')),el_('button',t('סיום INSANE','INSANE ending'),()=>adminStory('iOutro')));
+ sec('📖 '+t('סיפורים','Stories'),el_('button',t('סיפור 1: האבן','Story 1: the stone'),()=>adminStory('stone')),el_('button',t('סיפור 2: INSANE','Story 2: INSANE'),()=>adminStory('iIntro')),el_('button',t('סיום רגיל','Normal ending'),()=>adminStory('outro')),el_('button',t('סיום INSANE','INSANE ending'),()=>adminStory('iOutro')));
  const ln=num(lvl(),0,200);sec('📈 '+t('רמה (לאביר שנבחר)','Level (for the selected knight)'),ln,el_('button',t('קבע רמה','Set level'),()=>{adminEnsure();xp=Math.max(0,Math.min(200,+ln.value||0))*400;save();adm(t('הרמה נקבעה','Level set'))}));
  const sn=num(1,1,17);sec('🗺 '+t('שלבים','Stages'),sn,el_('button',t('פתח עד שלב','Unlock up to'),()=>{adminEnsure();unlocked=Math.max(1,Math.min(LV.length,+sn.value||1));save();adm(t('נפתחו שלבים','Stages unlocked'))}),el_('button',t('התחל שלב','Start stage'),()=>{adminEnsure();const n=Math.max(1,Math.min(LV.length,+sn.value||1));unlocked=Math.max(unlocked,n);lv=n-1;save();closeSet();st='map';startLevel()}),el_('button',t('פתח הכל','Unlock all'),()=>{adminEnsure();unlocked=LV.length;save();adm(t('כל השלבים פתוחים','All stages unlocked'))}));
  sec('😈 '+t('עולם','World'),el_('button',t('שגר ל-INSANE','Teleport to INSANE'),()=>{adminEnsure();ib=1;closeSet();st='map';setWorld(true,true)}),el_('button',t('חזרה לרגיל','Back to normal'),()=>{adminEnsure();closeSet();st='map';setWorld(false,false)}));
  sec('👤 '+t('דמויות ואבנים','Heroes and stones'),
-  el_('button',t('פתח את כל הדמויות, החרבות והחיות','Unlock all heroes, swords and pets'),()=>{adminEnsure();purpleOwned=true;uiYUnlocked=true;ach.gp=1;ach.ev=1;swOwn=swOwn.map(()=>1);petOwn=petOwn.map(()=>1);save();saveCfg();uiKey='';adm(t('הכול נפתח!','Everything unlocked!'))}),
+  el_('button',t('פתח את כל הדמויות, החרבות והחיות','Unlock all heroes, swords and pets'),()=>{adminEnsure();purpleOwned=true;yellowOwned=true;roseOwned=true;uiYUnlocked=true;ach.gp=1;ach.ev=1;swOwn=swOwn.map(()=>1);petOwn=petOwn.map(()=>1);save();saveCfg();uiKey='';adm(t('הכול נפתח!','Everything unlocked!'))}),
   el_('button',t('הסר את הדמות שנבחרה','Remove selected character'),()=>{adminEnsure();hiddenHeroes[sel]=1;if(cards().length)sel=cards()[0];save();uiKey='';adm(t('הדמות הוסרה מהבחירה. אפשר להחזיר אותה.','Character removed from selection. You can restore it.'))}),
-  el_('button',t('הסר דמויות מיוחדות','Remove special characters'),()=>{adminEnsure();purpleOwned=false;uiYUnlocked=false;ach.gp=0;ach.ev=0;[5,7,8,10].forEach(i=>hiddenHeroes[i]=1);if([5,7,8,10].includes(sel))sel=0;save();saveCfg();uiKey='';adm(t('הדמויות המיוחדות הוסרו. אפשר להחזיר אותן בכל רגע.','Special characters removed. You can restore them anytime.'))}),
-  el_('button',t('החזר את כל הדמויות','Restore all characters'),()=>{adminEnsure();hiddenHeroes={};purpleOwned=true;uiYUnlocked=true;ach.gp=1;ach.ev=1;save();saveCfg();uiKey='';adm(t('כל הדמויות הוחזרו!','All characters restored!'))}),
+  el_('button',t('הסר דמויות מיוחדות','Remove special characters'),()=>{adminEnsure();purpleOwned=false;yellowOwned=false;roseOwned=true;uiYUnlocked=false;ach.gp=0;ach.ev=0;[5,7,8,10].forEach(i=>hiddenHeroes[i]=1);if([5,7,8,10].includes(sel))sel=0;save();saveCfg();uiKey='';adm(t('הדמויות המיוחדות הוסרו. אפשר להחזיר אותן בכל רגע.','Special characters removed. You can restore them anytime.'))}),
+  el_('button',t('החזר את כל הדמויות','Restore all characters'),()=>{adminEnsure();hiddenHeroes={};purpleOwned=true;yellowOwned=true;roseOwned=true;uiYUnlocked=true;ach.gp=1;ach.ev=1;save();saveCfg();uiKey='';adm(t('כל הדמויות הוחזרו!','All characters restored!'))}),
   el_('button','👴 '+t('פתח סבא','Unlock Grandpa'),()=>{ach.gp=1;saveCfg();uiKey='';adm('👴 OK')}),
   el_('button','😈 '+t('פתח Evil Man','Unlock Evil Man'),()=>{ach.ev=1;saveCfg();uiKey='';adm('😈 OK')}),
   el_('button','💎 +1',()=>{adminEnsure();sto+=2;save();adm('💎 '+stoneStr())}));
@@ -341,7 +274,7 @@ function renderStartMenu(){
  h.appendChild(el_('h1','🏰 '+t('מרסקי הטירה','Castle Smashers')));
  h.appendChild(el_('p',t('לאן תרצו להיכנס?','Where would you like to go?')));
  h.appendChild(el_('button',t('1. מרסקי הטירה','1. Castle Smashers'),()=>{ovl=null;paused=false;h.style.display='none';$('msg').style.display='flex';st='howto';howto();uiKey='';S.choose()}));
- h.appendChild(el_('button',t('2. התחברות מחדש','2. Reconnect'),()=>{try{prof=JSON.parse(localStorage.getItem('csUser')||'null')}catch(e){}if(prof){ovl=null;paused=false;h.style.display='none';st='howto';$('msg').style.display='flex';howto()}else{ovl='reg';renderReg('')}}));
+ h.appendChild(el_('button',t('2. התחברות מחדש','2. Reconnect'),()=>{try{prof=JSON.parse(localStorage.getItem('csUser')||'null')}catch(e){}if(prof){try{const d=JSON.parse(localStorage.getItem('csAccount:'+prof.e.toLowerCase())||'null');if(d){slots=d.s||[];lang=d.l||lang;bright=d.b||bright;localStorage.setItem('csSave2',JSON.stringify(d))}}catch(e){}cur=-1;ovl=null;paused=false;h.style.display='none';st='select';$('msg').style.display='none';uiKey='';S.choose()}else{ovl='reg';renderReg('')}}));
  h.appendChild(el_('p',t('ההתחברות הנוכחית נשמרת במכשיר הזה. אימות אימייל אמיתי דורש שירות התחברות חיצוני.','Your current sign-in is saved on this device. Real email verification requires an external authentication service.')));
 }
 function renderReg(err){const h=$('set');h.innerHTML='';h.appendChild(el_('h1','👤 '+t('הרשמה למשחק','Sign up to play')));
@@ -451,7 +384,7 @@ cv.addEventListener('click',e=>{A();if(ovl)return;const r=cv.getBoundingClientRe
  if(st==='select'){const cc=cards(),nc=cc.length,i=Math.floor(x/(W/nc));if(cc[i]===sel)chooseKnight();else if(i>=0&&i<nc){sel=cc[i];S.move()}}
  else if(st==='map'){for(let i=0;i<LV.length;i++){const n=nodePos(i);if(Math.hypot(x-n.x,y-n.y)<28){if(i===lv)startLevel();else{lv=i;S.move()}}}}
  else if(st==='sheet')sheetClick(x,y);
- else if(st==='story'){if(story){if(story.id==='lab')story.t=LAB_BR.find(b=>b>story.t+.01)||99;else story.t=99}}
+ else if(st==='story'){if(story){story.t=99}}
  else if(st==='shop'){const i=x<W/2?0:1;if(y>76&&y<302){if(shopSel===i)buy();else{shopSel=i;S.move()}}}
  else if(st==='swap'){for(let k=0;k<2;k++)if(x>(k?450:290)&&x<(k?590:430)&&y>38&&y<64&&tab!==k){tab=k;ti=0;S.move()}
   const items=tab?PT:SW;for(let i=0;i<items.length;i++){const cx=25+(i%5)*150,cy=74+Math.floor(i/5)*66;if(x>cx&&x<cx+140&&y>cy&&y<cy+60){if(ti===i)equip();else{ti=i;S.move()}}}}});
@@ -459,7 +392,7 @@ cv.addEventListener('click',e=>{A();if(ovl)return;const r=cv.getBoundingClientRe
 function buy(){
  if(shopSel===0){buyPotion();return}
  if(shopSel===1){buyStone();return}
- if(shopSel===2){shopMsg=t('האבירה הוורודה כבר בחינם במסך בחירת הדמויות!','Rose Knight is already free on the character screen!');S.choose();return}
+ if(shopSel===2){if(yellowOwned){shopMsg=t('האביר הצהוב כבר בבעלותך!','You already own Yellow Knight!');return}if(money<150){shopMsg=t('צריך 150 מטבעות','You need 150 coins');S.hurt();return}money-=150;yellowOwned=true;save();uiKey='';shopMsg=t('קנית את האביר הצהוב!','Yellow Knight purchased!');S.win();return}
  if(shopSel===3){
   if(purpleOwned){shopMsg=t('כבר קנית את האביר הסגול!','You already own the Purple Knight!');return}
   if(money<500){shopMsg=t('צריך 500 מטבעות כדי לקנות את האביר הסגול','You need 500 coins to buy the Purple Knight');S.hurt();return}
@@ -489,16 +422,16 @@ function digHere(){let k=-1,bd=55;digs.forEach((d,j)=>{const r=Math.hypot(d.x-p.
 /* ---- code station ---- */
 function renderCodes(msg){$('set').innerHTML='<h1>'+t('עמדת קודים','Code Station')+'</h1><p>'+t('הכניסו קוד','Enter a code')+'</p><input id="cd" type="text" dir="ltr" maxlength="24" autocomplete="off" style="padding:10px;font-size:1.1rem;border-radius:10px;border:0;text-align:center"><p id="cm">'+(msg||'')+'</p><div><button id="cok">'+t('אישור','OK')+'</button><button id="cl">'+t('סגירה','Close')+'</button></div>';
  const go=()=>redeem($('cd').value);$('cok').onclick=go;$('cl').onclick=closeSet;$('cd').onkeydown=e=>{if(e.key==='Enter')go()};$('cd').focus()}
-function evolve(){if(evo){evoMsg=t('כבר התפתחת!','You already evolved!');S.hurt();return}if(lvl()<20){evoMsg=t('צריך רמה 20','You need level 20');S.hurt();return}evo=1;xp=0;S.win();evoMsg=t('התפתחת! הכוחות שלך חזקים יותר','You evolved! Your powers are stronger');save()}
+function evolve(){const max=sel===10?1:([0,1,2,3,4,5,9].includes(sel)?2:0);if(!seenS.evoUnlocked){evoMsg=t('צריך לסיים את INSANE כדי להתפתח','Finish INSANE to unlock evolution');S.hurt();return}if(evo>=max){evoMsg=t('הגעת להתפתחות המרבית','Maximum evolution reached');S.hurt();return}if(lvl()<20){evoMsg=t('צריך רמה 20','You need level 20');S.hurt();return}evo++;xp=0;S.win();evoMsg=t('התפתחת! שלב ','Evolved! Stage ')+evo;save()}
 function openCodes(){paused=true;ovl='codes';prevOvl=null;renderCodes('');$('set').style.display='flex';$('cd').focus()}
 function give(k,i){const own=k==='pet'?petOwn:swOwn;if(own[i])return t('כבר יש לך את זה!','You already have this!');own[i]=1;if(k==='pet'&&petEq<0)petEq=i;save();S.win();return t('קיבלת: ','You got: ')+(k==='pet'?ptn(i):swn(i))+' 🎉'}
 function redeem(v){const c=v.trim().toLowerCase();let m;
- if(c==='ishaytheking')m=give('pet',4);else if(c==='39n')m=give('pet',5);else if(c==='567')m=give('sword',8);else if(c==='555')m=give('pet',6);else if(c==='uiy'){uiYUnlocked=true;save();uiKey='';S.win();m=t('קוסם הגלים נפתח!','Wave Mage unlocked!')}else if(c==='rrr'){adminOn=true;try{localStorage.setItem('csAdm','1')}catch(e){}adminEnsure();purpleOwned=true;uiYUnlocked=true;ach.gp=1;ach.ev=1;swOwn=swOwn.map(()=>1);petOwn=petOwn.map(()=>1);petOwn[7]=1;save();saveCfg();uiKey='';S.win();m=t('קוד אדמין RRR התקבל! פתח הכל זמין בכפתור 🛠','RRR admin code accepted! Use 🛠 to manage everything')}else if(c==='35'){xp+=35*400;save();S.win();m=t('קיבלת 35 רמות! עכשיו רמה '+lvl(),'You got 35 levels! Now level '+lvl())}else{m=t('קוד לא נכון','Wrong code');S.hurt()}
+ if(c==='ishaytheking')m=give('pet',4);else if(c==='39n')m=give('pet',5);else if(c==='567')m=give('sword',8);else if(c==='555')m=give('pet',6);else if(c==='uiy'){uiYUnlocked=true;save();uiKey='';S.win();m=t('קוסם הגלים נפתח!','Wave Mage unlocked!')}else if(c==='rrr'){adminOn=true;try{localStorage.setItem('csAdm','1')}catch(e){}adminEnsure();purpleOwned=true;yellowOwned=true;roseOwned=true;uiYUnlocked=true;ach.gp=1;ach.ev=1;swOwn=swOwn.map(()=>1);petOwn=petOwn.map(()=>1);petOwn[7]=1;save();saveCfg();uiKey='';S.win();m=t('קוד אדמין RRR התקבל! פתח הכל זמין בכפתור 🛠','RRR admin code accepted! Use 🛠 to manage everything')}else if(c==='35'){xp+=35*400;save();S.win();m=t('קיבלת 35 רמות! עכשיו רמה '+lvl(),'You got 35 levels! Now level '+lvl())}else{m=t('קוד לא נכון','Wrong code');S.hurt()}
  renderCodes(m)}
 /* ---- game ---- */
 function startLevel(){if(lv>=unlocked){S.hurt();return}
- if(!ins&&lv===0&&!seenS.intro){seenS.intro=1;save();playStory('lab',()=>startLevel());return}
- MH=100+(evo?60:0);p={x:120,y:310,z:0,vz:0,dir:1,hp:MH,mag:0,ct:0,on:false,atk:0,cd:0,inv:0,k:K[sel],mv:0,cr:0,crf:0,bow:false,bcd:0,shoot:0};arrows=[];en=[];fx=[];drops=[];shots=[];eshots=[];mirrors=[];wave=0;lvK=lvM=lvX=0;go=false;off=0;digs=[];endShown=false;bossKilled=false;bossIntroT=0;swordHitCount=0;pet=petEq>=0?{x:80,y:p.y,dir:1}:null;newWave();if(ins&&lv===0)startDuel();st='play';paused=false;ovl=null;setWho()}
+ if(!ins&&lv===0&&!seenS.intro){seenS.intro=1;save();playStory('stone',()=>startLevel());return}
+ MH=100+evo*60;p={x:120,y:310,z:0,vz:0,dir:1,hp:MH,mag:0,ct:0,on:false,atk:0,cd:0,inv:0,k:K[sel],mv:0,cr:0,crf:0,bow:false,bcd:0,shoot:0};arrows=[];en=[];fx=[];drops=[];shots=[];eshots=[];mirrors=[];wave=0;lvK=lvM=lvX=0;go=false;off=0;digs=[];endShown=false;bossKilled=false;bossIntroT=0;swordHitCount=0;pet=petEq>=0?{x:80,y:p.y,dir:1}:null;newWave();if(ins&&lv===0)startDuel();st='play';paused=false;ovl=null;setWho()}
 function newWave(){wave++;toSpawn=Math.max(2,Math.round((2+wave*2+Math.floor(lv*.7))*(ins?1.15:.85)));spT=.5;boss=wave===5;if(wave<=4&&Math.random()<.6)digs.push({x:200+Math.random()*420,y:285+Math.random()*85})}
 function mk(ty,x,y){const q=TY[ty],h=Math.round((q.hp+Math.floor(lv/2))*(ins?2.2:1));return{x,y,t:ty,hp:h,max:h,sp:(q.sp+wave*4)*(ins?1.12:1),s:q.s,col:LV[lv].ec,dmg:Math.round((q.dmg+Math.floor(lv/2))*(ins?1.5:1)),pts:q.xp,cd:.6+Math.random(),fl:0,fr:0,dot:0,hid:0,ph:Math.random()*6,z:0}}
 const isStrong=l=>(l+1)%5===0||l===LV.length-1;
@@ -589,7 +522,7 @@ function update(dt){
  else if(!en.length&&!go){if(wave>=5){if(!drops.some(d=>d.t==='w'||d.t==='k'))stats(t('השלב נגמר!','Stage clear!'),true)}else{go=true;goT=1.3}}
  if(go){goT-=dt;if(p.x>W-45){go=false;newWave();p.x=40;off+=700;drops=[];digs=[];shots=[];eshots=[];mirrors=[]}}
  $('hp').style.width=Math.max(p.hp,0)/MH*100+'%';$('mg').style.width=p.mag+'%';$('score').textContent='₪'+money+' · XP '+xp+' · 🧪'+potions;$('lv').textContent='LV '+lvl()+(evo?'✦':'');$('wave').textContent=t('גל ','Wave ')+wave+'/5'+(p.bow?' 🏹':'')}
-function stats(title,win){eshots=[];if(win&&lv===LV.length-1&&!endShown){endShown=true;S.win();playStory(ins?'iOutro':'outro',()=>{st='end';endT=0;parts=[];S.win()});return}st=win?'clear':'over';if(win){if(lv+1>=unlocked&&lv<LV.length-1)unlocked=lv+2;S.win()}else S.over();let gp=0;if(win&&lv===LV.length-1){if(ins)ach.ev=1;else{ib=1;ach.gp=1}saveCfg()}if(win){gp=Math.max(0,Math.min(2,4*CAP-allocTotal()-sp));sp+=gp}save();
+function stats(title,win){eshots=[];if(win&&lv===LV.length-1&&!endShown){endShown=true;if(ins){seenS.evoUnlocked=1;ach.ev=1;saveCfg();save()}else{ib=1;ach.gp=1;saveCfg();save()}S.win();playStory(ins?'iOutro':'outro',()=>{if(ins){seenS.evoUnlocked=1;ach.ev=1;save()}else{ib=1;ach.gp=1;save()}st='end';endT=0;parts=[];S.win()});return}st=win?'clear':'over';if(win){if(lv+1>=unlocked&&lv<LV.length-1)unlocked=lv+2;S.win()}else S.over();let gp=0;if(win&&lv===LV.length-1){if(ins)ach.ev=1;else{ib=1;ach.gp=1}saveCfg()}if(win){gp=Math.max(0,Math.min(2,4*CAP-allocTotal()-sp));sp+=gp}save();
  const r=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
  $('msg').innerHTML='<h1>'+title+'</h1><table>'+r(t('רמה','Level'),lvl())+r(t('הריגות','Kills'),lvK)+r(t('כסף שהרווחת','Money earned'),'₪'+lvM)+r(t('ניסיון (XP)','XP gained'),lvX)+r(t('סך הכל','Total'),'₪'+money+' · XP '+xp)+(win?r(t('נקודות סטט','Stat points'),'+'+gp+' ('+t('פנויות: ','free: ')+sp+')'):'')+'</table>'+(win&&lv<LV.length-1?'<p>'+t('נפתח שלב חדש במפה!','A new stage is open on the map!')+'</p>':'')+(win&&lv===LV.length-1?(ins?'<p>👑 '+t('ניצחת את מצב INSANE! Evil Man נפתח לבחירה!','You beat INSANE MODE! Evil Man is unlocked!')+'</p>':'<p>😈 '+t('מצב INSANE נפתח! הכפתור 😈 במפה','INSANE MODE unlocked! Use the 😈 button on the map')+'</p><p>👴 '+t('סבא נפתח לבחירת אביר!','Grandpa is unlocked in knight select!')+'</p>'):'')+'<div><button id="again">'+t('למפה','To the map')+'</button>'+(win&&sp>0?'<button id="stb">📊 '+t('סטטים','Stats')+'</button>':'')+(win&&bossKilled?'<button id="sec">🎁 '+t('לחדר הסודי','To the secret room')+'</button>':'')+'</div>';
  $('msg').style.display='flex';$('again').onclick=toMap;if($('stb'))$('stb').onclick=()=>{toMap();st='sheet';statMsg='';statRow=0;S.move()};if($('sec'))$('sec').onclick=()=>{bossKilled=false;$('msg').style.display='none';openSecret(rollReward(true),'map')}}
@@ -633,6 +566,21 @@ function evoBack(ty,col,b,an){const g=ctx.createRadialGradient(0,-50,8,0,-50,80)
  else if(ty==='sun'){ctx.strokeStyle='#ffd23f';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,-60+b,38,0,7);ctx.stroke();for(let j=0;j<10;j++){const a=j*.628+an;ctx.beginPath();ctx.moveTo(Math.cos(a)*42,-60+b+Math.sin(a)*42);ctx.lineTo(Math.cos(a)*54,-60+b+Math.sin(a)*54);ctx.stroke()}}
  else{ctx.fillStyle='#3a1a6e';ctx.beginPath();ctx.moveTo(-12,-44+b);ctx.lineTo(-44,-4);ctx.lineTo(-6,-6);ctx.lineTo(14,-6);ctx.lineTo(10,-44+b);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#c9a8ff';for(let j=0;j<3;j++){ctx.beginPath();ctx.arc(Math.cos(an*3+j*2.1)*42,-50+b+Math.sin(an*3+j*2.1)*20,5,0,7);ctx.fill()}}
  ctx.lineWidth=3;ctx.strokeStyle='#1b1030'}
+function evolvedArmor(type,col,ev,b){
+ ctx.save();ctx.lineWidth=2.5;ctx.strokeStyle='#211331';
+ const metal=ev>=2?'#f4d66b':'#b9d9eb', accent=ev>=2?'#fff4bb':col;
+ const poly=(pts,fill)=>{ctx.fillStyle=fill;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]+b):ctx.moveTo(p[0],p[1]+b));ctx.closePath();ctx.fill();ctx.stroke()};
+ // A new plated silhouette: cape, pauldrons, chest crest and winged helmet.
+ poly([[-15,-42],[-31,-31],[-37,-5],[-20,-12],[-12,-29]],col);
+ poly([[-14,-42],[0,-47],[14,-42],[11,-26],[0,-20],[-11,-26]],metal);
+ poly([[0,-41],[6,-34],[0,-28],[-6,-34]],accent);
+ for(const d of [-1,1]){poly([[d*12,-45],[d*24,-52],[d*30,-43],[d*24,-35],[d*14,-36]],metal);
+ poly([[d*15,-74],[d*26,-84],[d*31,-96],[d*19,-89],[d*12,-80]],metal);
+ poly([[d*4,-82],[d*10,-94],[d*16,-84],[d*11,-77]],accent);}
+ if(ev>=2){poly([[-8,-83],[-12,-100],[0,-112],[12,-100],[8,-83]],metal);poly([[0,-103],[5,-96],[0,-89],[-5,-96]],col);
+ poly([[-18,-23],[-23,-8],[-12,-13],[-8,-23]],metal);poly([[18,-23],[23,-8],[12,-13],[8,-23]],metal);}
+ ctx.restore();
+}
 function knight(x,y,z,dir,col,type,s,atk,fl,an,ev,cr,bw){if(type==='gp'||type==='ev'){drawSp(type,x,y,z,dir,col,s,atk,fl,an,ev,cr,bw);return}if(type==='cu'){if(cusReady){drawCu(x,y,z,dir,col,s,atk,fl,an,ev,cr,bw);return}type=cus?cus.sp:'void'}if(ev)s*=1.1;cr=cr||0;
  const gs=ctx.createRadialGradient(x,y,2,x,y,28*s);gs.addColorStop(0,'rgba(0,0,0,.45)');gs.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gs;ctx.beginPath();ctx.ellipse(x,y,28*s,9*s,0,0,7);ctx.fill();
  ctx.save();ctx.translate(x,y-z);ctx.scale(dir*s*(1+.08*cr),s*(1-.26*cr));
@@ -641,6 +589,7 @@ function knight(x,y,z,dir,col,type,s,atk,fl,an,ev,cr,bw){if(type==='gp'||type===
  const G=(f,a,bb,w,h)=>{if(f.length!==7)return f;const g=ctx.createLinearGradient(a,bb,a+w,bb+h*.7);g.addColorStop(0,sh(f,60));g.addColorStop(.45,f);g.addColorStop(1,sh(f,-62));return g};
  const R=(a,bb,w,h,r,f)=>{ctx.fillStyle=G(f,a,bb,w,h);ctx.beginPath();ctx.roundRect(a,bb,w,h,r);ctx.fill();ctx.stroke()};
  if(ev)evoBack(type,col,b,an);
+ if(ev>=2){ctx.save();ctx.strokeStyle='#ffd23f';ctx.fillStyle='#ffd23f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-15,-73+b);ctx.lineTo(-19,-88+b);ctx.lineTo(-8,-82+b);ctx.lineTo(0,-94+b);ctx.lineTo(8,-82+b);ctx.lineTo(19,-88+b);ctx.lineTo(15,-73+b);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
  R(-12,-14+l*.3,10,14-l*.3,4,dk);R(3,-14-l*.3,10,14+l*.3,4,dk);
  R(-21,-40+b,9,18,4,si);R(-15,-42+b,30,32,9,c);
  ctx.fillStyle='rgba(255,255,255,.2)';ctx.beginPath();ctx.ellipse(-6,-31+b,6,10,-.2,0,7);ctx.fill();
@@ -664,6 +613,7 @@ function knight(x,y,z,dir,col,type,s,atk,fl,an,ev,cr,bw){if(type==='gp'||type===
  else if(type==='rose'){ctx.moveTo(-14,-78+b);ctx.quadraticCurveTo(-42,-86+b,-34,-50+b);ctx.quadraticCurveTo(-26,-68+b,-12,-68+b);ctx.moveTo(-2,-82+b);ctx.lineTo(-11,-97+b);ctx.lineTo(0,-90+b);ctx.lineTo(11,-97+b);ctx.lineTo(2,-82+b)}
  else{ctx.moveTo(-7,-82+b);ctx.lineTo(0,-108+b);ctx.lineTo(7,-82+b)}
  ctx.closePath();ctx.fill();ctx.stroke();
+ if(ev) evolvedArmor(type,col,ev,b);
  if(atk>0&&!bw){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=6;ctx.beginPath();ctx.arc(10,-40,60,-1.2,.7);ctx.stroke()}
  ctx.restore()}
 const kt=k=>k.t==='cu'?k.sp:k.t;
@@ -674,6 +624,7 @@ function drawCu(x,y,z,dir,col,s,atk,fl,an,ev,cr,bw){if(ev)s*=1.1;cr=cr||0;
  ctx.lineWidth=3;ctx.strokeStyle='#150a24';ctx.lineCap='round';
  if(bw){ctx.save();ctx.translate(20,-36+b);ctx.strokeStyle='#8a5a2e';ctx.lineWidth=5;ctx.beginPath();ctx.arc(-6,0,24,-1.25,1.25);ctx.stroke();ctx.strokeStyle='#e8e0c8';ctx.lineWidth=2;const pl=bw===2?0:-9;ctx.beginPath();ctx.moveTo(-6+Math.cos(-1.25)*24,Math.sin(-1.25)*24);ctx.lineTo(pl-3,0);ctx.lineTo(-6+Math.cos(1.25)*24,Math.sin(1.25)*24);ctx.stroke();ctx.restore()}
  else{ctx.save();ctx.translate(16,-32+b);ctx.rotate(atk>0?-.8+(.25-atk)*9.2:.15);ctx.fillStyle=bladeC;ctx.beginPath();ctx.roundRect(-3,-54,7,52,2);ctx.fill();ctx.stroke();ctx.fillStyle='#c8963e';ctx.beginPath();ctx.roundRect(-9,-4,19,6,2);ctx.fill();ctx.stroke();ctx.restore()}
+ if(ev) evolvedArmor(type,col,ev,b);
  if(atk>0&&!bw){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=6;ctx.beginPath();ctx.arc(10,-40,60,-1.2,.7);ctx.stroke()}
  ctx.restore()}
 function eye(x,y,r){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#1b1030';ctx.beginPath();ctx.arc(x+2,y,r/2.2,0,7);ctx.fill()}
@@ -772,7 +723,7 @@ function drawGame(){bg(LV[lv],off);bladeC=SW[swEq].c;drops.forEach(dropDraw);
  if(st==='play'&&go&&goT>0&&Math.floor(T*6)%2){ctx.fillStyle='#ffc83d';ctx.strokeStyle='#1b1030';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(690,100);ctx.lineTo(740,100);ctx.lineTo(740,80);ctx.lineTo(785,125);ctx.lineTo(740,170);ctx.lineTo(740,150);ctx.lineTo(690,150);ctx.closePath();ctx.fill();ctx.stroke()}
  en.filter(e=>e.boss).forEach((bo,i)=>{const w=420,x=(W-w)/2,y=H-26-i*40;ctx.fillStyle='#000a';ctx.beginPath();ctx.roundRect(x-8,y-24,w+16,38,10);ctx.fill();ctx.fillStyle=bo.strong?'#7df9ff':'#ffc83d';ctx.font='800 14px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText(bo.strong?t('בוס חזק 💎','STRONG BOSS 💎'):t('הבוס','BOSS'),W/2,y-9);ctx.fillStyle='#3a1a24';ctx.fillRect(x,y,w,10);ctx.fillStyle=bo.strong?'#4fd1ff':'#ff5470';ctx.fillRect(x,y,w*Math.max(bo.hp,0)/bo.max,10)})}
 function panel(c1,c2){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.textAlign='center'}
-const cards=()=>{const a=[0,1,2,3,4,9];if(purpleOwned)a.push(5);if(canDraw)a.push(6);if(ach.gp)a.push(7);if(ach.ev)a.push(8);if(uiYUnlocked)a.push(10);return a.filter(i=>!hiddenHeroes[i])};
+const cards=()=>{const a=[0,1,2,3,9];if(yellowOwned)a.push(4);if(purpleOwned)a.push(5);if(canDraw)a.push(6);if(ach.gp)a.push(7);if(ach.ev)a.push(8);if(uiYUnlocked)a.push(10);return a.filter(i=>!hiddenHeroes[i])};
 const nCards=()=>cards().length;
 function levelOf(i){return Math.floor((i===cur?xp:(slots[i]||{x:0}).x||0)/400)}
 function evOf(i){return i===cur?evo:((slots[i]||{}).ev||0)}
@@ -833,7 +784,7 @@ function drawSheet(){panel('#1a1450','#3a2a7a');bladeC=SW[swEq].c;const cx=W/2+4
   ctx.fillStyle='#fff';ctx.font='800 13px Rubik,sans-serif';ctx.fillText(alloc[k]+'/'+CAP,664,y+3);
   [[700,'−',alloc[k]>0],[732,'+',sp>0&&alloc[k]<CAP]].forEach(a=>{ctx.fillStyle=a[2]?(a[1]==='+'?'#3fbf6a':'#c0505a'):'#4a4560';ctx.beginPath();ctx.roundRect(a[0],y-16,28,28,8);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 20px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText(a[1],a[0]+14,y+5);ctx.textAlign='left'})}
  ctx.textAlign='center';const eon=statRow===4;ctx.fillStyle=eon?'rgba(255,200,61,.25)':'rgba(255,255,255,.1)';ctx.strokeStyle=eon?'#ffc83d':'#ffffff44';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(285,300,330,38,12);ctx.fill();ctx.stroke();
- ctx.fillStyle='#fff';ctx.font='800 16px Rubik,sans-serif';ctx.fillText('🧬 '+t('התפתחות','Evolution')+' — '+(evo?t('התפתחת ✦','evolved ✦'):lvl()>=20?t('מוכן!','ready!'):t('נפתח ברמה 20','unlocks at level 20')),450,325);
+ ctx.fillStyle='#fff';ctx.font='800 16px Rubik,sans-serif';ctx.fillText('🧬 '+t('התפתחות','Evolution')+' — '+(evo?t('התפתחות ✦','evolved ✦'):seenS.evoUnlocked&&lvl()>=20?t('מוכן!','ready!'):t('סיימו INSANE','Finish INSANE')),450,325);
  ctx.fillStyle='#ff9aa5';ctx.font='500 14px Rubik,sans-serif';ctx.fillText(statMsg,cx,362);
  ctx.fillStyle='#cfc8f0';ctx.font='500 12px Rubik,sans-serif';ctx.fillText(t('↑↓ בחירה · ←→ הורדה/הוספה · Enter: הוספה · Esc: חזרה','Up/Down: select · Left/Right: remove/add · Enter: add · Esc: back'),cx,390)}
 function drawEvo(){panel('#14082e','#3a1a6e');bladeC=SW[swEq].c;
@@ -842,7 +793,7 @@ function drawEvo(){panel('#14082e','#3a1a6e');bladeC=SW[swEq].c;
  knight(210,262,0,1,K[sel].c,K[sel].t,1.2,0,0,T*.4,0);knight(590,262,Math.abs(Math.sin(T*3))*8,1,K[sel].c,K[sel].t,1.3,0,0,T*.8,1);
  ctx.fillStyle='#ffc83d';ctx.beginPath();ctx.moveTo(350,170);ctx.lineTo(420,170);ctx.lineTo(420,150);ctx.lineTo(455,185);ctx.lineTo(420,220);ctx.lineTo(420,200);ctx.lineTo(350,200);ctx.closePath();ctx.fill();
  ctx.fillStyle='#cfe8ff';ctx.font='500 16px Rubik,sans-serif';ctx.fillText(t('עכשיו','Now'),210,282);ctx.fillText(t('אחרי התפתחות','Evolved'),590,288);
- ctx.fillStyle='#fff';ctx.font='800 19px Rubik,sans-serif';ctx.fillText(evo?t('כבר התפתחת! הכוחות שלך חזקים יותר','You already evolved! Your powers are stronger'):lvl()>=20?t('מוכן להתפתחות! לחצו Enter','Ready to evolve! Press Enter'):t('נפתח ברמה 20. עכשיו רמה '+lvl(),'Unlocks at level 20. You are level '+lvl()),W/2,306);
+ ctx.fillStyle='#fff';ctx.font='800 19px Rubik,sans-serif';ctx.fillText(evo>=([0,1,2,3,4,5,9].includes(sel)?2:1)?t('הגעת להתפתחות המרבית','Maximum evolution reached'):!seenS.evoUnlocked?t('סיימו INSANE כדי לפתוח התפתחות','Finish INSANE to unlock evolution'):lvl()>=20?t('מוכן להתפתחות! לחצו Enter','Ready to evolve! Press Enter'):t('צריך רמה 20. עכשיו רמה '+lvl(),'Needs level 20. Current level '+lvl()),W/2,306);
  ctx.fillStyle='#ffe9c9';ctx.font='500 15px Rubik,sans-serif';ctx.fillText(t('+8 לכל תכונה · 160 חיים · מראה וקסם חדשים','+8 to every stat · 160 health · new look and magic'),W/2,326);
  ctx.fillStyle='#ffd23f';ctx.fillText(t('קסם מתפתח: ','Evolved magic: ')+(lang==='en'?K[sel].ee:K[sel].e),W/2,347);ctx.fillStyle='#ffe9c9';
  ctx.fillText(t('הרמה מתחילה מחדש מ-0. החרבות והחיות נשארות','Your level restarts at 0. Swords and pets stay'),W/2,367);
@@ -853,13 +804,13 @@ function drawShop(){panel('#3a2468','#7a4b2a');
  const items=[
   {x:110,title:t('שיקוי חיים · ₪14','Health potion · ₪14'),sub:t('מרפא את כל החיים','Restores all health')},
   {x:303,title:t('אבן מסתורית · 💎 1','Mystery stone · 💎 1'),sub:t('מעניקה קוד סודי','Gives a secret code')},
-  {x:497,title:t('אבירה ורודה · חינם','Rose Knight · FREE'),sub:t('קסם של קשתות','Bow magic')},
+  {x:497,title:t('אביר צהוב · ₪150','Yellow Knight · ₪150'),sub:yellowOwned?t('כבר בבעלותך','Already owned'):t('קסם השמש','Sun magic')},
   {x:690,title:t('אביר סגול · ₪500','Purple Knight · ₪500'),sub:purpleOwned?t('כבר בבעלותך','Already owned'):t('קנייה של דמות','Buy character')}
  ];
  items.forEach((it,i)=>{const on=shopSel===i;ctx.fillStyle=on?'rgba(255,200,61,.2)':'rgba(0,0,0,.22)';ctx.strokeStyle=on?'#ffc83d':'#ffffff44';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(it.x-88,86,176,220,15);ctx.fill();ctx.stroke();
   if(i===0){ctx.fillStyle='#ff5470';ctx.beginPath();ctx.roundRect(it.x-23,132,46,68,12);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font='800 35px Rubik';ctx.fillText('+',it.x,178)}
   if(i===1){ctx.fillStyle='#7df9ff';ctx.beginPath();ctx.moveTo(it.x,118);ctx.lineTo(it.x+42,166);ctx.lineTo(it.x,214);ctx.lineTo(it.x-42,166);ctx.closePath();ctx.fill();ctx.stroke()}
-  if(i===2)knight(it.x,224,Math.sin(T*3)*4,1,K[9].c,K[9].t,.8,0,0,T,0);
+  if(i===2)knight(it.x,224,Math.sin(T*3)*4,1,K[4].c,K[4].t,.8,0,0,T,0);
   if(i===3)knight(it.x,224,Math.sin(T*3)*4,1,K[5].c,K[5].t,.8,0,0,T,0);
   ctx.fillStyle='#fff';ctx.font='800 15px Rubik';ctx.fillText(it.title,it.x,260);ctx.fillStyle='#ffe9c9';ctx.font='500 12px Rubik';ctx.fillText(it.sub,it.x,282);
  });
